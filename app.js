@@ -17,8 +17,8 @@ l4:'Acids & Bases',l5:'Tables and questions from the question‑bank booklet.',l
 c0:'Class of 2009 · Second year',c1:'Chemistry booklets',c2:'Mr. Alzghool’s unit booklets and the first‑semester intensive.',c3:'Unit 1 booklet',c4:'View in the teacher’s booklets',c5:'Unit 2 booklet',c6:'Booklet details',c7:'Unit 3 booklet',c8:'Unit 4 booklet',c9:'Booklet details · Health stream',c10:'Intensive & question bank',c11:'First semester',c12:'View in the teacher’s booklets',c13:'Browse booklets on Dabrni',
 b0:'Tawjihi 2009',b1:'Lesson cards',b2:'Choose the card that fits your study with Mr. Alzghool.',b3:'First semester card',b4:'Chemistry lessons for the first semester.',b5:'First semester details',b6:'Second semester card',b7:'Chemistry lessons for the second semester.',b8:'Second semester details',b9:'Intensive explanation card',b10:'Explanation and solutions of the question‑bank intensive. Start with semester one; semester two is added later on the same card.',b11:'28 JD for both semesters',b12:'Call to order',b13:'Watch a sample lesson',
 v0:'From Tawjihi 2008 students’ comments',v1:'In their words, not ours',v2:'After a full year of chemistry we asked the class of 2008: what did you think, and what’s your advice for 2009? Here are some replies (translated from Arabic).',
-v3:'Comments are from <a href="https://www.instagram.com/p/Dcn9pZWtvfu/" target="_blank" rel="noopener">the teacher’s Instagram post</a>; read them all there.',
-p0:'Where to find booklets & cards',p1:'Bookshops across Jordan',p2:'Type your area or a bookshop name. Call before visiting to check availability.',p3:'bookshops shown',p4:'Hisas Online',p5:'Card orders and platform questions',p6:'Dabrni',p7:'Orders and delivery',p8:'Some addresses come from the <a href="https://www.hisas.online/selling-points" target="_blank" rel="noopener">Hisas Online selling‑points directory</a>.',
+v4:'Swipe to see more →',v3:'Comments are from <a href="https://www.instagram.com/p/Dcn9pZWtvfu/" target="_blank" rel="noopener">the teacher’s Instagram post</a>; read them all there.',
+p0:'Where to find booklets & cards',p1:'Bookshops across Jordan',p2:'Pick your governorate to see the nearest bookshops. Call before visiting to check availability.',p9:'📍 Show bookshops',p10:'Hide bookshops',p3:'bookshops shown',p4:'Hisas Online',p5:'Card orders and platform questions',p6:'Dabrni',p7:'Orders and delivery',p8:'Some addresses come from the <a href="https://www.hisas.online/selling-points" target="_blank" rel="noopener">Hisas Online selling‑points directory</a>.',
 k1:'Contact the teacher',k2:'Instagram',k3:'Facebook',k4:'Mr. Alzghool’s page',k5:'WhatsApp group',k6:'Join for chemistry updates',k7:'Call the teacher',
 ft1:'Alzghool Chemistry · Back to top',ft2:'Teacher’s YouTube channel',ft3:'Design by'};
 const ATTR={home:['الرئيسية','Home'],logo:['شعار محمد الزغول','Mohammad Alzghool logo'],photo:['الأستاذ محمد الزغول','Mr. Mohammad Alzghool'],ph:['مثلاً: إربد، صويلح، الزرقاء…','e.g. إربد، صويلح، الزرقاء…']};
@@ -55,22 +55,30 @@ $('#lang').addEventListener('click',()=>{lang=L()?'ar':'en';try{localStorage.set
 const hdr=$('header'),menu=$('.menu');
 menu.addEventListener('click',()=>{const o=!hdr.hasAttribute('data-open');hdr.toggleAttribute('data-open',o);menu.setAttribute('aria-expanded',o)});
 $('#site-nav').addEventListener('click',e=>{if(e.target.closest('a')){hdr.removeAttribute('data-open');menu.setAttribute('aria-expanded','false')}});
-/* stores */
-const GOV=['عمّان','إربد','الزرقاء','البلقاء','مادبا','جرش','عجلون','المفرق','الكرك','الطفيلة','معان','العقبة'];
-const QUICK=[['','الكل','All'],['اربد|إربد|الرمثا|المجمع الشمالي|دير أبي سعيد|الحصن|كفرنجة|بني كنانة|المزار|ارحاب|الصريح|سوف','إربد والشمال','Irbid & north'],['الزرقاء|الرصيفة|الضليل|السعادة|الحاووز|وادي الحجر|المستندة|شنلر|الخالدية','الزرقاء','Zarqa'],['السلط|البقعة|عين الباشا|بلعما|ماحص|البلقاء','البلقاء والسلط','Balqa & Salt'],['مادبا','مادبا','Madaba'],['العقبة|معان|الطفيلة|الكرك|مؤتة|القصر|وادي موسى','الجنوب','South']];
-let qf='';
-$('#quick').innerHTML=QUICK.map((q,i)=>`<button type="button" data-k="${i}" aria-pressed="${i===0}"></button>`).join('');
-$('#quick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;qf=QUICK[b.dataset.k][0];$$('#quick button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#q').value='';renderStores()});
-$('#q').addEventListener('input',()=>{qf='';$$('#quick button').forEach((x,i)=>x.setAttribute('aria-pressed',i===0));renderStores()});
+document.addEventListener('click',e=>{if(hdr.hasAttribute('data-open')&&!e.target.closest('header')){hdr.removeAttribute('data-open');menu.setAttribute('aria-expanded','false')}});
+/* stores: grouped by governorate, shown on demand */
+const GOV=[['عمّان','Amman'],['إربد','Irbid'],['الزرقاء','Zarqa'],['البلقاء','Balqa'],['مادبا','Madaba'],['المفرق','Mafraq'],['جرش','Jerash'],['عجلون','Ajloun'],['الكرك','Karak'],['الطفيلة','Tafilah'],['معان','Ma’an'],['العقبة','Aqaba']];
+const govName=g=>{const r=GOV.find(x=>x[0]===g);return r?(L()?r[1]:r[0]):g};
+let gsel='';
 const norm=s=>s.replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ّ/g,'').toLowerCase();
 const telOk=p=>/^(07\d{8}|0[56]\d{7})$/.test(p);
+const num=n=>n.toLocaleString(L()?'en':'ar-JO');
+const panel=$('#libPanel'),showBtn=$('#showLibs');
+showBtn.addEventListener('click',()=>{const open=panel.hidden;panel.hidden=!open;showBtn.setAttribute('aria-expanded',open);showBtn.classList.toggle('on',open);renderStores();if(open)setTimeout(()=>panel.scrollIntoView({behavior:'smooth',block:'start'}),60)});
+$('#govs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gsel=gsel===b.dataset.g?'':b.dataset.g;$('#q').value='';renderStores();if(gsel)setTimeout(()=>$('#govHead').scrollIntoView({behavior:'smooth',block:'start'}),60)});
+$('#q').addEventListener('input',()=>{gsel='';renderStores()});
+function card([n,p,g,a]){const ph=p.split('/').map(x=>x.trim()).filter(Boolean).map(x=>telOk(x)?`<a href="tel:+962${x.slice(1)}">☎ ${esc(x)}</a>`:'').filter(Boolean).join('');
+ return`<article class="store"><h3>${esc(n)}</h3><p class="where"><b>${esc(govName(g))}</b> – ${esc(a)}</p>${ph?`<div class="tels">${ph}</div>`:`<p class="nocall">${L()?'Call the hotline above':'اتصل بالأرقام أعلاه'}</p>`}</article>`}
 function renderStores(){
- $$('#quick button').forEach((b,i)=>b.textContent=QUICK[i][L()?2:1]);
- const t=norm($('#q').value.trim());const re=qf?new RegExp(norm(qf)):null;
- const list=LIBS.filter(([n,p,a])=>{const h=norm(n+' '+a);return(!t||h.includes(t))&&(!re||re.test(h))});
- $('#stores').innerHTML=list.map(([n,p,a])=>{const ph=p.split('/').map(x=>x.trim()).filter(Boolean).map(x=>telOk(x)?`<a href="tel:+962${x.slice(1)}">${esc(x)}</a>`:'').filter(Boolean).join(' · ');
-  return`<article class="store"><h3>${esc(n)}</h3><p>${esc(a)}</p>${ph||`<p>${L()?'Call the hotline above':'اتصل بالأرقام أعلاه'}</p>`}</article>`}).join('');
- $('#shown').textContent=list.length.toLocaleString(L()?'en':'ar-JO');
+ $('#libTotal').textContent=num(LIBS.length);
+ $('#showTxt').textContent=panel.hidden?(L()?EN.p9:'📍 اعرض المكتبات'):(L()?EN.p10:'إخفاء المكتبات');
+ $('#govs').innerHTML=GOV.map(([a,e])=>{const c=LIBS.filter(x=>x[2]===a).length;return c?`<button type="button" data-g="${a}" aria-pressed="${gsel===a}"><span>${L()?e:a}</span><small>${num(c)}</small></button>`:''}).join('');
+ const t=norm($('#q').value.trim());let list=[],head='';
+ if(t){list=LIBS.filter(x=>norm(x[0]+' '+x[2]+' '+x[3]+' '+govName(x[2])).includes(t));head=list.length?(L()?`${num(list.length)} results for your search`:`${num(list.length)} نتيجة للبحث`):(L()?'No matches. Try another area name.':'ما في نتائج. جرّب اسم منطقة ثاني.')}
+ else if(gsel){list=LIBS.filter(x=>x[2]===gsel).sort((x,y)=>x[3].localeCompare(y[3],'ar'));head=L()?`Bookshops in ${govName(gsel)} (${num(list.length)})`:`مكتبات ${gsel} (${num(list.length)})`}
+ else head=L()?'Pick your governorate 👆 or search by area':'اختار محافظتك 👆 أو ابحث باسم منطقتك';
+ $('#govHead').textContent=head;
+ $('#stores').innerHTML=list.map(card).join('');
 }
 $('#libCount').dataset.to=Math.floor(LIBS.length/10)*10;
 /* quiz with timer */
@@ -99,6 +107,14 @@ const quizObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersectin
 const navLinks=$$('#site-nav a');
 const navObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){navLinks.forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+e.target.id))}},{rootMargin:'-40% 0px -55% 0px'});
 navLinks.forEach(a=>{const t=document.querySelector(a.hash);if(t)navObs.observe(t)});
+/* chemistry decorations spread across sections */
+const DECO={
+atom:'<svg viewBox="-60 -60 120 120"><g fill="none" stroke="currentColor" stroke-width="1.8"><ellipse rx="54" ry="19"/><ellipse rx="54" ry="19" transform="rotate(60)"/><ellipse rx="54" ry="19" transform="rotate(120)"/></g><circle r="9" fill="currentColor"/>'+[0,60,120].map((r,i)=>`<g transform="rotate(${r})"><circle r="4.5" fill="currentColor"><animateMotion dur="${3+i}s" repeatCount="indefinite" path="M54,0 A54,19 0 1,1 -54,0 A54,19 0 1,1 54,0"/></circle></g>`).join('')+'</svg>',
+benz:'<svg viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><polygon points="60,18 96,39 96,81 60,102 24,81 24,39"/><circle cx="60" cy="60" r="24"/><path d="M60 18V2M96 39l14-8M96 81l14 8M60 102v16M24 81l-14 8M24 39l-14-8"/></g><g fill="currentColor"><circle cx="60" cy="2" r="4"/><circle cx="110" cy="31" r="4"/><circle cx="110" cy="89" r="4"/><circle cx="60" cy="118" r="4"/><circle cx="10" cy="89" r="4"/><circle cx="10" cy="31" r="4"/></g></svg>',
+mol:'<svg viewBox="0 0 140 120"><g stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M70 62 30 92M70 62l40 30M70 62V18"/></g><circle cx="70" cy="62" r="20" fill="currentColor"/><circle cx="30" cy="92" r="12" fill="currentColor" opacity=".7"/><circle cx="110" cy="92" r="12" fill="currentColor" opacity=".7"/><circle cx="70" cy="18" r="12" fill="currentColor" opacity=".7"/></svg>',
+bub:'<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>'};
+$$('[data-d]').forEach(el=>{el.innerHTML=DECO[el.dataset.d];el.setAttribute('aria-hidden','true');el.classList.add('d-'+el.dataset.d)});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)$$('.deco svg').forEach(s=>s.pauseAnimations&&s.pauseAnimations());
 /* molecule canvas */
 const cv=$('#mol'),cx=cv.getContext('2d');let W,H,P=[],mouse={x:-999,y:-999};
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
