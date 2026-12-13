@@ -5,7 +5,7 @@ const EN={menu:'Menu',n0:'About',n1:'Daily question',n2:'Free lessons',n3:'Bookl
 pill:'Jordanian Tawjihi Chemistry · Class of 2009',h1:'<span>Full marks</span><em>are within reach.</em>',
 lead:'30+ years making chemistry simple for Tawjihi students. Start with today’s question and see how much easier it gets.',
 cta1:'⏱ Take the 30‑second challenge',cta2:'What students say',s1:'years teaching chemistry',s2:'bookshops across Jordan',s3v:'Free',s3:'lessons on YouTube',
-chip1:'Did you get it?',chip2:'💯 Full marks',cap:'Mr. Mohammad Alzghool',
+chip1:'⚗️ Chemistry is our game',chip2:'💯 Full marks',cap:'Mr. Mohammad Alzghool',
 yrs:'years',elname:'Alzghool · element of success',a0:'Meet the teacher',a1:'Mr. Mohammad Alzghool',
 a2:'Decades of turning the hardest chemistry units into clear ideas, with an engaging style and practice questions shaped like the real exam.',
 f1:'30+ years of experience',f1s:'teaching chemistry',f2:'Teacher on Hisas Online',f2s:'lesson cards for both semesters',f3:'Teacher at Zarqa University Schools',f3s:'classroom experience with students',f4:'Free lessons on YouTube',f4s:'foundations, explanations, reviews',
